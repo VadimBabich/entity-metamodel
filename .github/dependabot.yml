@@ -35,6 +35,14 @@ updates:
       # bump landed once and had to be reverted.
       - dependency-name: "io.netty:netty-bom"
         versions: [ ">=4.2.0" ]
+      # A new minor moves README's stated Spring Data range, so it is a manual change; all three are
+      # held or the train splits. update-types, not versions: security updates still get through.
+      - dependency-name: "org.springframework.data:*"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor" ]
+      - dependency-name: "org.springframework:spring-r2dbc"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor" ]
+      - dependency-name: "io.projectreactor:*"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor" ]
 
   - package-ecosystem: "github-actions"
     directory: "/"
